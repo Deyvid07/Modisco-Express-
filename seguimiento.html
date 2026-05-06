@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modisco Express – Seguimiento</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="main-page">
+
+  <nav class="navbar">
+    <div class="nav-logo" onclick="window.location='index.html'" style="cursor:pointer;">
+      <div class="logo-icon small"><i class="fas fa-motorcycle"></i></div>
+      <div class="logo-text">
+        <span class="logo-main">Modisco</span>
+        <span class="logo-sub">Express</span>
+      </div>
+    </div>
+    <div style="flex:1"></div>
+    <button class="btn-back" onclick="window.location='index.html'">
+      <i class="fas fa-home"></i> Inicio
+    </button>
+      <button class="dark-toggle" id="darkToggle" title="Modo oscuro" onclick="toggleDarkMode()">🌙</button>
+  </nav>
+
+  <main class="main-content" style="padding:30px 40px;">
+    <h2 class="page-title"><i class="fas fa-route"></i> Seguimiento del pedido</h2>
+
+    <!-- Número de pedido -->
+    <div class="order-id-badge">
+      Pedido #<span id="orderNum">--</span>
+    </div>
+
+    <div class="tracking-layout">
+
+      <!-- Mapa de seguimiento -->
+      <div class="tracking-map-card">
+        <div class="tracking-map" id="trackingMap">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+            <rect width="400" height="300" fill="#e8f0e9"/>
+            <!-- Calles -->
+            <rect x="0" y="70" width="400" height="20" fill="#fff" opacity="0.9"/>
+            <rect x="0" y="140" width="400" height="20" fill="#fff" opacity="0.9"/>
+            <rect x="0" y="210" width="400" height="20" fill="#fff" opacity="0.9"/>
+            <rect x="80" y="0" width="20" height="300" fill="#fff" opacity="0.9"/>
+            <rect x="190" y="0" width="20" height="300" fill="#fff" opacity="0.9"/>
+            <rect x="300" y="0" width="20" height="300" fill="#fff" opacity="0.9"/>
+            <!-- Edificios -->
+            <rect x="5" y="5" width="68" height="58" fill="#d4e8d4" rx="4"/>
+            <rect x="107" y="5" width="76" height="58" fill="#c8dcc8" rx="4"/>
+            <rect x="217" y="5" width="76" height="58" fill="#d4e8d4" rx="4"/>
+            <rect x="5" y="97" width="68" height="36" fill="#c8dcc8" rx="4"/>
+            <rect x="107" y="97" width="76" height="36" fill="#d4e8d4" rx="4"/>
+            <rect x="217" y="97" width="76" height="36" fill="#c8dcc8" rx="4"/>
+            <rect x="325" y="97" width="68" height="36" fill="#d4e8d4" rx="4"/>
+            <rect x="5" y="167" width="68" height="36" fill="#d4e8d4" rx="4"/>
+            <rect x="107" y="167" width="76" height="36" fill="#c8dcc8" rx="4"/>
+            <rect x="217" y="167" width="76" height="36" fill="#d4e8d4" rx="4"/>
+            <!-- Ruta -->
+            <polyline id="trackRoute" points="145,80 145,150 310,150 310,220" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8,5" fill="none"/>
+            <!-- Pin restaurante (origen) -->
+            <circle cx="145" cy="77" r="16" fill="#f59e0b" stroke="white" stroke-width="2"/>
+            <text x="145" y="83" text-anchor="middle" font-size="14">🏪</text>
+            <!-- Pin casa (destino) -->
+            <circle cx="310" cy="222" r="16" fill="#22c55e" stroke="white" stroke-width="2"/>
+            <text x="310" y="228" text-anchor="middle" font-size="13">🏠</text>
+            <!-- Repartidor animado -->
+            <g id="riderPin">
+              <circle cx="145" cy="150" r="16" fill="#3b82f6" stroke="white" stroke-width="2"/>
+              <text x="145" y="156" text-anchor="middle" font-size="14">🛵</text>
+            </g>
+          </svg>
+        </div>
+        <div class="tracking-eta">
+          <i class="fas fa-clock"></i> Tiempo estimado: <strong id="etaTime">25 min</strong>
+        </div>
+      </div>
+
+      <!-- Estado del pedido -->
+      <div class="tracking-status-card">
+        <h3>Estado del pedido</h3>
+
+        <div class="status-steps">
+          <div class="status-step active" id="step1">
+            <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="step-info">
+              <strong>Pedido confirmado</strong>
+              <span>Tu pedido fue recibido</span>
+            </div>
+          </div>
+          <div class="status-step" id="step2">
+            <div class="step-icon"><i class="fas fa-fire-burner"></i></div>
+            <div class="step-info">
+              <strong>Preparando tu pedido</strong>
+              <span>El restaurante está cocinando</span>
+            </div>
+          </div>
+          <div class="status-step" id="step3">
+            <div class="step-icon"><i class="fas fa-motorcycle"></i></div>
+            <div class="step-info">
+              <strong>En camino</strong>
+              <span>El repartidor va hacia ti</span>
+            </div>
+          </div>
+          <div class="status-step" id="step4">
+            <div class="step-icon"><i class="fas fa-house-chimney-window"></i></div>
+            <div class="step-info">
+              <strong>Entregado</strong>
+              <span>¡Buen provecho!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumen del pedido -->
+        <div class="order-summary-mini">
+          <h4>Tu pedido</h4>
+          <div id="orderSummaryList"></div>
+          <div class="summary-total-mini">
+            Total: <strong id="totalMini">$0.00</strong>
+          </div>
+        </div>
+
+        <button class="btn-new-order" onclick="window.location='index.html'">
+          <i class="fas fa-plus"></i> Hacer otro pedido
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('modisco_dark', isDark ? '1' : '0');
+      const btn = document.getElementById('darkToggle');
+      if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+    }
+    (function() {
+      if (localStorage.getItem('modisco_dark') === '1') {
+        document.body.classList.add('dark-mode');
+        document.addEventListener('DOMContentLoaded', () => {
+          const btn = document.getElementById('darkToggle');
+          if (btn) btn.textContent = '☀️';
+        });
+      }
+    })();
+  </script>
+  <script src="js/app.js"></script>
+  <script src="js/seguimiento.js"></script>
+</body>
+</html>

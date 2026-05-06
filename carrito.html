@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modisco Express – Carrito</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="main-page">
+
+  <nav class="navbar">
+    <div class="nav-logo" onclick="window.location='index.html'" style="cursor:pointer;">
+      <div class="logo-icon small"><i class="fas fa-motorcycle"></i></div>
+      <div class="logo-text">
+        <span class="logo-main">Modisco</span>
+        <span class="logo-sub">Express</span>
+      </div>
+    </div>
+    <div style="flex:1"></div>
+    <button class="dark-toggle" id="darkToggle" title="Modo oscuro" onclick="toggleDarkMode()">🌙</button>
+    <button class="btn-back" onclick="window.location='index.html'">
+      <i class="fas fa-arrow-left"></i> Seguir comprando
+    </button>
+  </nav>
+
+  <main class="main-content" style="padding:30px 40px;">
+    <h2 class="page-title"><i class="fas fa-shopping-cart"></i> Mi Carrito</h2>
+
+    <div class="cart-layout">
+      <!-- Lista de items -->
+      <div class="cart-items-section">
+        <button class="btn-clear-cart" id="btnClearCart" onclick="vaciarCarrito()" style="display:none;">
+          <i class="fas fa-trash-alt"></i> Vaciar carrito
+        </button>
+        <div id="cartItemsList">
+          <!-- Se genera con JS -->
+        </div>
+        <div id="emptyCart" class="empty-state" style="display:none;">
+          <div class="empty-icon">🛒</div>
+          <h3>Tu carrito está vacío</h3>
+          <p>¡Agrega productos deliciosos!</p>
+          <button class="btn-login" style="margin-top:16px;" onclick="window.location='index.html'">
+            <span>Ver restaurantes</span> <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Resumen del pedido -->
+      <div class="cart-summary" id="cartSummary">
+        <h3>Resumen del pedido</h3>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Envío</span>
+          <span id="envio">$1.50</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span id="total">$0.00</span>
+        </div>
+
+        <div class="delivery-info">
+          <div class="form-group">
+            <label><i class="fas fa-map-marker-alt"></i> Dirección de entrega</label>
+            <input type="text" id="deliveryAddr" placeholder="Calle Principal, #123"/>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-credit-card"></i> Método de pago</label>
+            <select id="payMethod" class="modal-input">
+              <option value="efectivo">💵 Efectivo</option>
+              <option value="tarjeta">💳 Tarjeta</option>
+              <option value="transfer">📲 Transferencia</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-login btn-order" onclick="confirmarPedido()" id="btnOrder">
+          <i class="fas fa-check-circle"></i> <span>Confirmar pedido</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('modisco_dark', isDark ? '1' : '0');
+      document.getElementById('darkToggle').textContent = isDark ? '☀️' : '🌙';
+    }
+    (function() {
+      if (localStorage.getItem('modisco_dark') === '1') {
+        document.body.classList.add('dark-mode');
+        document.addEventListener('DOMContentLoaded', () => {
+          const btn = document.getElementById('darkToggle');
+          if (btn) btn.textContent = '☀️';
+        });
+      }
+    })();
+  </script>
+  <script src="js/app.js"></script>
+  <script src="js/carrito.js"></script>
+</body>
+</html>

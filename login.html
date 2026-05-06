@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modisco Express – Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="login-page">
+
+  <div class="login-bg">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+
+  <div class="login-container">
+    <div class="login-card">
+      <!-- Logo -->
+      <div class="login-logo">
+        <div class="logo-icon"><i class="fas fa-motorcycle"></i></div>
+        <div class="logo-text">
+          <span class="logo-main">Modisco</span>
+          <span class="logo-sub">Express</span>
+        </div>
+      </div>
+
+      <h2 class="login-title">¡Bienvenido de vuelta!</h2>
+      <p class="login-subtitle">Inicia sesión para ver tus pedidos</p>
+
+      <!-- Mensaje de error/éxito -->
+      <div id="msg" class="msg-box hidden"></div>
+
+      <form id="loginForm" class="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="email"><i class="fas fa-envelope"></i> Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="tu@correo.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password"><i class="fas fa-lock"></i> Contraseña</label>
+          <div class="input-eye">
+            <input type="password" id="password" name="password" placeholder="••••••••" required />
+            <span class="eye-btn" onclick="togglePass()"><i class="fas fa-eye" id="eyeIcon"></i></span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login">
+          <span id="btnText">Entrar</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <div class="login-divider"><span>ó</span></div>
+
+      <button class="btn-demo" onclick="loginDemo()">
+        <i class="fas fa-user-circle"></i> Entrar como invitado (demo)
+      </button>
+
+      <p class="login-register">
+        ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+      </p>
+
+      <!-- Usuarios de prueba -->
+      <div class="test-users">
+        <p><strong>Usuarios de prueba:</strong></p>
+        <p>📧 admin@modisco.com &nbsp;|&nbsp; 🔑 admin123</p>
+        <p>📧 usuario@modisco.com &nbsp;|&nbsp; 🔑 user123</p>
+      </div>
+    </div>
+
+    <!-- Imagen decorativa derecha -->
+    <div class="login-deco">
+      <div class="deco-card deco1">
+        <i class="fas fa-burger"></i>
+        <span>Hamburguesas</span>
+      </div>
+      <div class="deco-card deco2">
+        <i class="fas fa-pizza-slice"></i>
+        <span>Pizzas</span>
+      </div>
+      <div class="deco-card deco3">
+        <i class="fas fa-mug-hot"></i>
+        <span>Bebidas</span>
+      </div>
+      <div class="deco-tagline">
+        <h3>Comida a tu puerta<br/><span>en minutos 🚀</span></h3>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

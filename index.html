@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modisco Express – Inicio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="main-page">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo" onclick="window.location='index.html'">
+      <div class="logo-icon small"><i class="fas fa-motorcycle"></i></div>
+      <div class="logo-text">
+        <span class="logo-main">Modisco</span>
+        <span class="logo-sub">Express</span>
+      </div>
+    </div>
+
+    <div class="nav-brands">
+      <span class="brand-text mcdonalds" data-rest-id="1">McDonald's</span>
+      <span class="brand-sep"></span>
+      <span class="brand-text kfc" data-rest-id="2">KFC</span>
+      <span class="brand-sep"></span>
+      <span class="brand-text dominos" data-rest-id="3">Domino's</span>
+      <span class="brand-sep"></span>
+      <span class="brand-text subway" data-rest-id="4">SUBWAY</span>
+    </div>
+
+    <div class="nav-search">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Buscar restaurantes..." oninput="buscar(this.value)" />
+    </div>
+
+    <button class="dark-toggle" id="darkToggle" title="Modo oscuro" onclick="toggleDarkMode()">🌙</button>
+
+    <div class="nav-user" onclick="toggleUserMenu()">
+      <div class="user-avatar"><i class="fas fa-user"></i></div>
+      <span id="navUserName">Mi cuenta</span>
+      <i class="fas fa-chevron-down"></i>
+      <div class="user-dropdown" id="userDropdown">
+        <a href="mis-pedidos.html"><i class="fas fa-box"></i> Mis pedidos</a>
+        <a href="#" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="main-grid">
+
+      <!-- MAPA -->
+      <div class="map-card">
+        <h3><i class="fas fa-map-marker-alt"></i> Ubicación del pedido:</h3>
+        <div class="map-address-bar">
+          <i class="fas fa-location-dot"></i>
+          <span id="direccionActual">Calle Principal</span>
+          <button onclick="cambiarDireccion()" class="btn-change-addr"><i class="fas fa-pencil"></i></button>
+        </div>
+        <div class="map-visual" id="mapVisual">
+          <!-- Mapa SVG simulado -->
+          <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" class="map-svg">
+            <!-- Fondo -->
+            <rect width="300" height="220" fill="#e8f0e9"/>
+            <!-- Calles horizontales -->
+            <rect x="0" y="50" width="300" height="18" fill="#fff" opacity="0.9"/>
+            <rect x="0" y="100" width="300" height="18" fill="#fff" opacity="0.9"/>
+            <rect x="0" y="155" width="300" height="18" fill="#fff" opacity="0.9"/>
+            <!-- Calles verticales -->
+            <rect x="60" y="0" width="18" height="220" fill="#fff" opacity="0.9"/>
+            <rect x="140" y="0" width="18" height="220" fill="#fff" opacity="0.9"/>
+            <rect x="220" y="0" width="18" height="220" fill="#fff" opacity="0.9"/>
+            <!-- Bloques edificios -->
+            <rect x="5" y="5" width="48" height="38" fill="#d4e8d4" rx="3"/>
+            <rect x="85" y="5" width="48" height="38" fill="#d4e8d4" rx="3"/>
+            <rect x="165" y="5" width="48" height="38" fill="#d4e8d4" rx="3"/>
+            <rect x="5" y="75" width="48" height="18" fill="#c8dcc8" rx="3"/>
+            <rect x="85" y="75" width="48" height="18" fill="#c8dcc8" rx="3"/>
+            <rect x="165" y="75" width="48" height="18" fill="#c8dcc8" rx="3"/>
+            <rect x="245" y="75" width="48" height="18" fill="#c8dcc8" rx="3"/>
+            <rect x="5" y="125" width="48" height="23" fill="#d4e8d4" rx="3"/>
+            <rect x="85" y="125" width="48" height="23" fill="#d4e8d4" rx="3"/>
+            <rect x="165" y="125" width="48" height="23" fill="#d4e8d4" rx="3"/>
+            <!-- Ruta punteada -->
+            <polyline points="100,58 100,109 170,109 170,163" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6,4" fill="none"/>
+            <!-- Pin restaurante -->
+            <circle cx="100" cy="55" r="12" fill="#f59e0b"/>
+            <text x="100" y="60" text-anchor="middle" font-size="12" fill="white">🏪</text>
+            <!-- Pin casa -->
+            <circle cx="170" cy="165" r="12" fill="#ef4444"/>
+            <text x="170" y="170" text-anchor="middle" font-size="11" fill="white">🏠</text>
+          </svg>
+          <div class="map-overlay-label">
+            <span class="map-eta"><i class="fas fa-clock"></i> 25-35 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL DERECHO -->
+      <div class="right-panel">
+
+        <!-- CATEGORÍAS -->
+        <div class="section-title">Categorías</div>
+        <div class="categories-grid">
+          <div class="category-card" onclick="verRestaurantes()">
+            <div class="cat-img">🍔</div>
+            <span>Restaurantes</span>
+          </div>
+          <div class="category-card" onclick="verPizzas()">
+            <div class="cat-img">🍕</div>
+            <span>Pizzas</span>
+          </div>
+          <div class="category-card" onclick="verBebidas()">
+            <div class="cat-img">🥤</div>
+            <span>Bebidas</span>
+          </div>
+          <div class="category-card" onclick="verPostres()">
+            <div class="cat-img">🍦</div>
+            <span>Postres</span>
+          </div>
+        </div>
+
+        <!-- OFERTAS -->
+        <div class="section-title">Ofertas del día</div>
+        <div class="ofertas-grid">
+          <div class="oferta-card promo2x1" onclick="verOferta('2x1')">
+            <div class="oferta-emojis">
+              <span>🍕</span><span>🥤</span><span>🍕</span>
+            </div>
+            <div class="oferta-badge">2x1</div>
+            <p>Pizzas + Bebida</p>
+          </div>
+          <div class="oferta-card promo50" onclick="verOferta('50%')">
+            <div class="oferta-percent">50%<br/><small>De Descuento</small></div>
+            <div class="oferta-items">🍔 🍟 ☕</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RESTAURANTES DESTACADOS -->
+    <div class="featured-section">
+      <div class="section-title">Restaurantes destacados</div>
+      <div class="restaurants-row" id="restaurantsRow">
+        <!-- Se genera con JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL RESTAURANTE -->
+  <div class="modal-overlay" id="modalRestaurante" style="display:none;">
+    <div class="modal-card">
+      <button class="modal-close" onclick="cerrarModal('modalRestaurante')"><i class="fas fa-times"></i></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DIRECCIÓN -->
+  <div class="modal-overlay" id="modalDireccion" style="display:none;">
+    <div class="modal-card" style="max-width:400px;">
+      <button class="modal-close" onclick="cerrarModal('modalDireccion')"><i class="fas fa-times"></i></button>
+      <h3><i class="fas fa-map-marker-alt"></i> Cambiar dirección</h3>
+      <div class="form-group" style="margin-top:16px;">
+        <label>Nueva dirección:</label>
+        <input type="text" id="nuevaDireccion" placeholder="Ej: Av. Roosevelt, #45" class="modal-input"/>
+      </div>
+      <button class="btn-login" style="margin-top:12px;" onclick="guardarDireccion()">
+        <span>Guardar</span> <i class="fas fa-check"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- CARRITO FLOTANTE -->
+  <div class="cart-fab" id="cartFab" onclick="window.location='carrito.html'" style="display:none;">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-count" id="cartCount">0</span>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('modisco_dark', isDark ? '1' : '0');
+      document.getElementById('darkToggle').textContent = isDark ? '☀️' : '🌙';
+    }
+    // Aplicar preferencia guardada
+    (function() {
+      if (localStorage.getItem('modisco_dark') === '1') {
+        document.body.classList.add('dark-mode');
+        document.addEventListener('DOMContentLoaded', () => {
+          const btn = document.getElementById('darkToggle');
+          if (btn) btn.textContent = '☀️';
+        });
+      }
+    })();
+  </script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Nav brands click — usa data-rest-id para evitar problemas con apóstrofes
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.nav-brands [data-rest-id]').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = parseInt(el.dataset.restId);
+          const rest = RESTAURANTES.find(r => r.id === id);
+          if (rest) abrirRestaurante(rest);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
